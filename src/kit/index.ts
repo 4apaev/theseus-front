@@ -10,6 +10,7 @@ import type { KitToast } from './toast.ts'
 import type { KitTray } from './tray.ts'
 import type { KitTrip } from './trip.ts'
 import type { KitView } from './view.ts'
+import type { KitWiki } from './wiki.ts'
 import type { Palette } from '../content/palettes.ts'
 import './auth.ts'
 import './card.ts'
@@ -24,13 +25,14 @@ import './toast.ts'
 import './tray.ts'
 import './trip.ts'
 import './view.ts'
+import './wiki.ts'
 import './kit.css'
 import './toy.css'
 
 export { previewRows, shipRows, visitorRows } from './ship.ts'
 
-/** the kit over one stage: the top line, one card, the toasts, the way in, a tray of goods, a trip under way, the hold, comms, the feed and its console, the keys of a plane, labels for places. */
-export interface Kit { hud: KitHud, card: KitCard, toast: KitToast, auth: KitAuth, tray: KitTray, trip: KitTrip, hold: KitHold, comms: KitComms, log: KitLog, view: KitView, spot: (place: string) => KitSpot, mark: (name: string, value: string) => KitMark }
+/** the kit over one stage: the top line, one card, the toasts, the way in, a tray of goods, a trip under way, the hold, comms, the feed and its console, the keys of a plane, the wiki, labels for places. */
+export interface Kit { hud: KitHud, card: KitCard, toast: KitToast, auth: KitAuth, tray: KitTray, trip: KitTrip, hold: KitHold, comms: KitComms, log: KitLog, view: KitView, wiki: KitWiki, spot: (place: string) => KitSpot, mark: (name: string, value: string) => KitMark }
 
 export function mount(host: HTMLElement): Kit {
     const kit = {
@@ -44,10 +46,11 @@ export function mount(host: HTMLElement): Kit {
         comms: Object.assign(document.createElement('kit-comms') as KitComms, { hidden: true }),
         log  : document.createElement('kit-log') as KitLog,
         view : Object.assign(document.createElement('kit-view') as KitView, { hidden: true }),
+        wiki : Object.assign(document.createElement('kit-wiki') as KitWiki, { hidden: true }),
         spot : (place: string) => host.appendChild(Object.assign(document.createElement('kit-spot') as KitSpot, { place })),
         mark : (name: string, value: string) => host.appendChild(Object.assign(document.createElement('kit-mark') as KitMark, { name, value })),
     }
-    host.append(kit.trip, kit.hud, kit.tray, kit.hold, kit.comms, kit.view, kit.card, kit.toast, kit.log, kit.auth)
+    host.append(kit.trip, kit.hud, kit.tray, kit.hold, kit.comms, kit.wiki, kit.view, kit.card, kit.toast, kit.log, kit.auth)
     return kit
 }
 

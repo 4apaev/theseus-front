@@ -1,3 +1,4 @@
+import { art } from './places.ts'
 import { SKINS } from './skins.ts'
 
 /**
@@ -31,4 +32,4 @@ export const kitOf = (stid: string) => Object.keys(KITS).find(k => KITS[ k ].inc
 export const toyStationOf = (stid: string) => `toy/station-${ TOY[ kitOf(stid) ] }`
 
 /** the toy look's picture of a station: a small world, seen from above. */
-export const worldOf = (stid: string) => `${ import.meta.env.BASE_URL }art/toy/sprites/station-${ TOY[ kitOf(stid) ] }.webp`
+export const worldOf = (stid: string) => art(`toy/sprites/station-${ TOY[ kitOf(stid) ] }.webp`)

@@ -10,8 +10,9 @@ export interface Place {
 
 /**
  * one place at a time on the stage. the url hash names it, `#port` or
- * `#exchange`, so a reload keeps it. a place needs the ship docked: in
- * transit the `transit` place shows. escape goes back to the port.
+ * `#exchange`, so a reload keeps it; a place reads the rest of the hash,
+ * `#wiki/goods/water`. a place needs the ship docked: in transit the
+ * `transit` place shows, or the wiki. escape goes back to the port.
  */
 export class Router {
     onPlace?: (name: string) => void
@@ -32,7 +33,7 @@ export class Router {
     sync(s: Session) {
         this.session = s
         const stid = docked(s) ? s.ship?.stid : void 0
-        const name = stid ? this.name() : 'transit'
+        const name = stid || this.name() === 'wiki' ? this.name() : 'transit'
         if (`${ name } ${ stid }` === this.shown) return this.current?.sync(s)
         this.current?.leave()
         this.shown = `${ name } ${ stid }`
@@ -48,7 +49,7 @@ export class Router {
     }
 
     private name() {
-        const name = location.hash.slice(1)
+        const name = location.hash.slice(1).split('/')[ 0 ]
         return name in this.places ? name : 'port'
     }
 }

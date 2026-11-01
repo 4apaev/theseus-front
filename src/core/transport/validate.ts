@@ -220,6 +220,10 @@ export function universe(x: unknown): Universe {
                 context : text(d, 'context'),
                 requires: rates(d.requires),
                 provides: rates(d.provides),
+                effects : list(d.effects ?? [], item => {
+                    const e = row(item)
+                    return { stat: text(e, 'stat'), kind: text(e, 'kind'), value: num(e, 'value') }
+                }),
             }
         }),
         constants: {

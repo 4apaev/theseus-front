@@ -40,8 +40,8 @@ kit-hud header {
 
     & p { margin: 0; padding: .25rem .75rem; white-space: nowrap; background: var(--glass); border: 1px solid var(--edge); backdrop-filter: blur(4px) }
     & b { font-weight: 600 }
-    & button { font: inherit; color: var(--kmuted); background: none; border: 0; cursor: pointer; pointer-events: auto }
-    & button:hover { color: var(--paper) }
+    & p > :is(button, a) { font: inherit; color: var(--kmuted); background: none; border: 0; cursor: pointer; pointer-events: auto; text-decoration: none }
+    & p > :is(button, a):hover, & p > a[data-on] { color: var(--paper) }
 }
 
 kit-credits {
@@ -366,6 +366,63 @@ kit-comms {
     & kit-select { grid-column: 1 / -1 }
     & textarea { font: inherit; text-transform: none; color: var(--paper); background: none; border: 1px solid var(--edge); resize: none; padding: .25rem }
     & button { font: inherit; padding: .5rem 1rem; background: var(--orange); border: 1px solid var(--orange); font-weight: 600; cursor: pointer; align-self: end }
+}
+
+/* the wiki: the tabs and the list at the left, the page at the right, the stage between them; the rules take the middle and the right */
+kit-wiki {
+    top     : 5rem;
+    left    : 1.25cqw;
+    right   : 1.25cqw;
+    bottom  : 1.25cqw;
+    position: absolute;
+    z-index : 1;
+    display : grid;
+    grid-template: auto 1fr / 20rem 1fr 22rem;
+    gap     : .5rem;
+    pointer-events: none;
+
+    &[hidden] { display: none }
+
+    & > * { pointer-events: auto; color: var(--paper); background: var(--glass); border: 1px solid var(--edge) }
+    & a   { color: inherit; text-decoration: none }
+
+    & nav { grid-area: 1 / 1; display: flex; flex-wrap: wrap; gap: .25rem; padding: .25rem }
+    & nav a { padding: .25rem .5rem; color: var(--kmuted) }
+    & nav a[data-on] { color: var(--ink); background: var(--paper) }
+
+    /* the list: a group heading, then its lines */
+    & > ol { grid-area: 2 / 1; overflow-y: auto; margin: 0; padding: .5rem; list-style: none; scrollbar-width: thin }
+    & ol ol { margin: 0 0 .75rem; padding: 0; list-style: none }
+    & ol > li > b { display: block; padding: .25rem .5rem; font-size: .625rem; text-transform: uppercase; color: var(--kmuted) }
+    & ol a { display: grid; grid-template-columns: 2rem 1fr auto; align-items: center; gap: .5rem; padding: .25rem .5rem; border-radius: .375rem }
+    & ol a > b { font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    & ol a[data-on] { background: var(--paper); color: var(--ink) }
+    & ol img { grid-column: 1; width: 2rem; aspect-ratio: 1 }
+    & ol a > b:first-child { grid-column: 2 }
+
+    & small { font-size: .625rem; font-weight: 300; color: var(--kmuted) }
+    & a[data-on] small { color: inherit }
+
+    /* a page: the name, a few lines, the facts, the links as chips */
+    & article { grid-area: 1 / 3 / 3; align-self: start; max-height: 100%; overflow-y: auto; padding: 1rem 1.25rem; line-height: 1.5 }
+    & h2 { margin: 0; font: 700 1.5rem/1.25 'SF Pro Display', system-ui, sans-serif }
+    & h3 { margin: 1.5rem 0 .5rem; font: 600 1.25rem/1.25 var(--rounded) }
+    & h4 { margin: 1.25rem 0 .5rem; font: 600 1.125rem/1.25 var(--rounded) }
+    & h6 { margin: 1rem 0 .5rem; font: 500 .875rem/1.25 var(--rounded); color: var(--kmuted) }
+    & p  { margin: .75rem 0 }
+    & dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; margin: .75rem 0 }
+    & dt { color: var(--kmuted) }
+    & dd { margin: 0; text-align: right }
+    & article:not([data-text]) ul { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0; padding: 0; list-style: none }
+    & article ul a { display: flex; align-items: center; gap: .25rem; padding: .125rem .5rem; border: 1px solid var(--edge); border-radius: 1rem }
+    & article ul a:hover { border-color: var(--orange) }
+    & article ul img { width: 1.25rem; aspect-ratio: 1 }
+
+    /* the rules: a page of text, a book's measure */
+    & article[data-text] { grid-area: 1 / 2 / 3 / 4; justify-self: center; width: min(100%, 40rem); padding: 1.5rem 2rem }
+    & article[data-text] h2 { font-size: 2rem; font-weight: 800 }
+    & article[data-text] ul { margin: .75rem 0; padding-left: 1.25rem }
+    & article[data-text] li { margin: .25rem 0 }
 }
 
 kit-select {

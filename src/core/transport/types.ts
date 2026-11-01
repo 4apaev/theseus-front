@@ -103,6 +103,9 @@ export interface HullSpec {
     slots        : Slot[]
 }
 
+/** what a module adds to a stat: a flat value, or a percent as a fraction. */
+export interface Bonus { stat: string, kind: string, value: number }
+
 export interface Design {
     family  : string
     mount   : string
@@ -110,6 +113,7 @@ export interface Design {
     context : string
     requires: Rate[]
     provides: Rate[]
+    effects : Bonus[]
 }
 
 export interface Constants {

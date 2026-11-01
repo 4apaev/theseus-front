@@ -21,6 +21,7 @@ import { Crates   } from './places/crates.ts'
 import { Orbit    } from './places/orbit.ts'
 import { Router   } from './places/router.ts'
 import { hover    } from './places/hover.ts'
+import { Wiki     } from './places/wiki.ts'
 
 import { mount, theme         } from './kit/index.ts'
 
@@ -70,6 +71,7 @@ const router = new Router({
     comms   : new Net(stage, kit, client, toy),
     hold    : new Crates(stage, kit, toy),
     orbit   : new Orbit(stage, kit, toy),
+    wiki    : new Wiki(stage, kit),
 })
 
 // a line at the top grows while models load, and goes when all are in

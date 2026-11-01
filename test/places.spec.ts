@@ -70,3 +70,60 @@ test('20 place changes keep the memory flat', async ({ page }) => {
     expect(after.geometries).toBeLessThanOrEqual(before.geometries * 1.1 + 5)
     expect(after.textures).toBeLessThanOrEqual(before.textures + 2)
 })
+
+test('the wiki: a good and its page', async ({ page }) => {
+    await open(page, '/?fixture=full#wiki/goods/water')
+    await expect(page).toHaveScreenshot('wiki-goods.png')
+})
+
+test('the wiki: a station and its model', async ({ page }) => {
+    await open(page, '/?fixture=full#wiki/stations/sol.ganymede')
+    await expect(page).toHaveScreenshot('wiki-stations.png')
+})
+
+test('the wiki: our hull and its slots', async ({ page }) => {
+    await open(page, '/?fixture=full#wiki/fleet/ship-cargo')
+    await expect(page).toHaveScreenshot('wiki-fleet.png')
+})
+
+test('the wiki: a module and its numbers', async ({ page }) => {
+    await open(page, '/?fixture=full#wiki/modules/cruise.mk2')
+    await expect(page).toHaveScreenshot('wiki-modules.png')
+})
+
+test('the wiki: a star from the catalogue', async ({ page }) => {
+    await open(page, '/?fixture=full#wiki/stars/sirius')
+    await expect(page).toHaveScreenshot('wiki-stars.png')
+})
+
+test('the wiki: the rules', async ({ page }) => {
+    await open(page, '/?fixture=full#wiki')
+    await expect(page).toHaveScreenshot('wiki-rules.png')
+})
+
+test('the wiki: a link opens its page, the top line opens the wiki', async ({ page }) => {
+    await open(page, '/?fixture=full#port')
+    await page.getByRole('link', { name: 'wiki' }).click()
+    await expect(page.locator('kit-wiki h2')).toHaveText('how to play')
+    await page.goto('/?fixture=full#wiki/goods/water')
+    await page.locator('kit-wiki article').getByRole('link', { name: 'wolf reach' }).click()
+    await expect(page.locator('kit-wiki h2')).toHaveText(/wolf reach/i)
+    expect(new URL(page.url()).hash).toBe('#wiki/stations/wolf.reach')
+})
+
+test('20 wiki pages keep the memory flat', async ({ page }) => {
+    const memory = () => page.evaluate(() => (globalThis as unknown as { stage: { gl: { info: { memory: { geometries: number, textures: number }}}}}).stage.gl.info.memory)
+    const pages = [ 'goods/water', 'stations/sol.ganymede', 'fleet/ship-cargo', 'modules/cruise.mk2', 'stars/sirius' ]
+    const go = async (p: string) => {
+        await page.evaluate(h => { location.hash = h }, `wiki/${ p }`)
+        await page.waitForTimeout(400)
+    }
+    await open(page, '/?fixture=full#wiki')
+    for (const p of pages) await go(p)
+    await page.waitForLoadState('networkidle')
+    const before = await memory()
+    for (let i = 0; i < 20; i++) await go(pages[ i % pages.length ])
+    const after = await memory()
+    expect(after.geometries).toBeLessThanOrEqual(before.geometries * 1.1 + 5)
+    expect(after.textures).toBeLessThanOrEqual(before.textures + 2)
+})

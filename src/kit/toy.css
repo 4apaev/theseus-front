@@ -16,7 +16,7 @@ main[data-toy] {
 
     font: 500 .75rem/1.5 var(--rounded);
 
-    & kit-hud header p, & kit-hud nav, & kit-tray menu, & kit-tray > ul > li, & kit-hold, & kit-comms, & kit-log ol, & kit-toast p {
+    & kit-hud header p, & kit-hud nav, & kit-tray menu, & kit-tray > ul > li, & kit-hold, & kit-comms, & kit-wiki > *, & kit-log ol, & kit-toast p {
         border       : var(--block);
         border-radius: .5rem;
         box-shadow   : var(--lip);
@@ -97,6 +97,16 @@ main[data-toy] {
         & [data-halo]   { opacity: .3 }
         & footer        { background: var(--toy-panel); border: var(--block); border-radius: .5rem; box-shadow: var(--lip) }
         & s[data-passed] { background: var(--toy-pink) }
+    }
+
+    /* the wiki: the picked line and tab in amber, the chips on the second panel colour */
+    & kit-wiki {
+        & > *          { background: var(--toy-panel) }
+        & nav a        { border-radius: .375rem }
+        & nav a[data-on], & ol a[data-on] { color: var(--toy-ink); background: var(--toy-amber); box-shadow: var(--lip) }
+        & ol a:hover:not([data-on]) { background: var(--toy-panel2) }
+        & article:not([data-text]) ul a { background: var(--toy-panel2); border: 0; box-shadow: var(--lip) }
+        & article:not([data-text]) ul a:hover { color: var(--toy-ink); background: var(--toy-amber) }
     }
 
     & kit-toast p { background: var(--toy-panel); border-color: var(--toy-green) }

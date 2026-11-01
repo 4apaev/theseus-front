@@ -1,0 +1,102 @@
+[
+    {
+        "sysid": "sol",
+        "name": "Sol",
+        "spect": "G2V",
+        "ly": 0.0,
+        "absmag": 4.85,
+        "lum": 1.0,
+        "temp": 5760,
+        "mass": 1.0
+    },
+    {
+        "sysid": "alpha.centauri",
+        "name": "Rigil Kentaurus",
+        "spect": "G2V",
+        "ly": 4.32,
+        "absmag": 4.38,
+        "lum": 1.54,
+        "temp": 5570,
+        "mass": 1.1
+    },
+    {
+        "sysid": "barnards.star",
+        "name": "Barnard's Star",
+        "spect": "sdM4",
+        "ly": 5.95,
+        "absmag": 13.23,
+        "lum": 0.000443,
+        "temp": 3690,
+        "mass": 0.16
+    },
+    {
+        "sysid": "wolf.359",
+        "name": "Wolf 359",
+        "spect": "M6",
+        "ly": 7.8,
+        "absmag": 16.56,
+        "lum": 2.08e-05,
+        "temp": 3170,
+        "mass": 0.11
+    },
+    {
+        "sysid": "sirius",
+        "name": "Sirius",
+        "spect": "A0m",
+        "ly": 8.6,
+        "absmag": 1.45,
+        "lum": 22.8,
+        "temp": 10010,
+        "mass": 2.06
+    },
+    {
+        "sysid": "ran",
+        "name": "Ran",
+        "spect": "K2V",
+        "ly": 10.49,
+        "absmag": 6.18,
+        "lum": 0.293,
+        "temp": 5050,
+        "mass": 0.82
+    },
+    {
+        "sysid": "procyon",
+        "name": "Procyon",
+        "spect": "F5IV-V",
+        "ly": 11.46,
+        "absmag": 2.67,
+        "lum": 7.44,
+        "temp": 6710,
+        "mass": 1.5
+    },
+    {
+        "sysid": "lalande",
+        "name": "Lalande 21185",
+        "spect": "M2V",
+        "ly": 8.31,
+        "absmag": 10.46,
+        "lum": 0.0057,
+        "temp": 3790,
+        "mass": 0.39
+    },
+    {
+        "sysid": "ross.154",
+        "name": "Ross 154",
+        "spect": "M3.5Ve",
+        "ly": 9.69,
+        "absmag": 13.01,
+        "lum": 0.000547,
+        "temp": 3780,
+        "mass": 0.18
+    },
+    {
+        "sysid": "lacaille.9352",
+        "name": "Lacaille 9352",
+        "spect": "M2/M3V",
+        "ly": 10.68,
+        "absmag": 9.77,
+        "lum": 0.0107,
+        "temp": 3820,
+        "mass": 0.48
+    }
+]
