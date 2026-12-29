@@ -10,7 +10,7 @@ sounds are made in the browser; no sound files load.
 the client talks to the theseus gateway. the server owns every rule:
 trade settlement, fitting, travel time, message delivery. the client
 sends a command, gets a 202, and folds the result in from the websocket
-feed. see [transport](docs/transport.md).
+feed. see [client](https://github.com/4apaev/theseus-game/blob/master/docs/client.md).
 
 ## run
 
@@ -47,8 +47,8 @@ panel client, `client-2` the painted look beside the toy look.
   who is docked here.
 - exchange: the goods of the sector on a plane: who makes a good, who
   wants it, the price on each route. buy and sell settle on the server.
-- hold: a toy box, a crate per unit of cargo. drag a crate to the tray
-  to sell it.
+- hold: a toy box, a cell per unit of capacity. a good opens its card:
+  how much is aboard, and what it sells for here.
 - chart: the stars, the routes, the systems. pick a station, read the
   course, and depart.
 - orbit: plan a burn round the planet. it changes nothing on the server.
@@ -62,9 +62,10 @@ the lint rules are the backend's: `scripts/eslint.rules.js` is a copy of
 `theseus/backend/scripts/eslint.rules.js`, and `eslint.config.js` maps them
 onto typescript-eslint and the stylistic plugin. `npm run lint:fix` applies
 them. no runtime dependency on the server repositories is needed. see
-[frontend foundations](docs/frontend.md) for boundaries, styles, themes and
-the style conventions, and [architecture](../docs/architecture.client.md) for the
-module layout.
+[client](https://github.com/4apaev/theseus-game/blob/master/docs/client.md) for
+the layers, the places and the transport, and the
+[style guide](https://github.com/4apaev/theseus-game/blob/master/docs/client.guide.md)
+for html, css and type.
 
 the lint tool is typescript-eslint (imported as `tslint`), not the retired tslint package. no prettier preset overrides the project style.
 
